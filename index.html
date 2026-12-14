@@ -123,6 +123,7 @@ body.locked #side,body.locked #top,body.locked #bnav,body.locked main{visibility
   <a href="#ejercicios" data-v="ejercicios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 6.5 19h11z"/><path d="M8.6 13h6.8M4 20.5h16"/></svg><span>Ejercicios</span></a>
   <p class="ng">Plantel</p>
   <a href="#plantel" data-v="plantel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c.6-3.4 2.8-5.2 5.5-5.2s4.9 1.8 5.5 5.2"/><circle cx="17" cy="9.5" r="2.5"/><path d="M15.5 14.6c2.6-.4 4.4 1.2 5 4.4"/></svg><span>Jugadores</span></a>
+  <a href="#trabajo" data-v="trabajo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg><span>Trabajo individual</span></a>
   <a href="#asistencia" data-v="asistencia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12.5l2.6 2.5L16 9.5"/></svg><span>Asistencia</span></a>
   <a href="#carga" data-v="carga"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12.5h4l2.5-6 4 12 2.6-6H21"/></svg><span>Carga y wellness</span></a>
   <a href="#medico" data-v="medico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg><span>Médico</span><i class="nb" id="nbMed"></i></a>
@@ -182,6 +183,8 @@ body[data-view=pizarra] main{overflow:hidden}
 .board.pres .fsbar{display:flex}
 .fsbar .tool{min-height:54px}
 .fsbar .tool:disabled{opacity:.35}
+#fsClear svg{color:var(--bad)}
+.board.pres #clearBtn{display:none!important}
 .fsbar .sep{flex:none;width:1px;background:var(--line);margin:4px 2px}
 .board.pres:not(.steps) #tl,.board.pres.steps #fsUndo,.board.pres #presBtn{display:none!important}
 .board.pres .snote{right:calc(var(--fsw,226px) + 20px)}
@@ -293,6 +296,7 @@ body.pres #top{display:none}
   <button class="dbtn fl" id="detBtn" type="button" aria-expanded="false" aria-controls="panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span id="detLbl">Pizarra rápida</span></button>
   <div class="fsbar fl" id="fsBar" role="toolbar" aria-label="Pantalla completa">
    <button class="tool" id="fsUndo" type="button" title="Deshacer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><span>Deshacer</span></button>
+   <button class="tool" id="fsClear" type="button" title="Borrar los dibujos · mantené apretado para borrar también las fichas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><span>Borrar</span></button>
    <button class="tool" id="stepsBtn" type="button" aria-pressed="false" title="Mostrar los pasos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M10 9.2v5.6l4.6-2.8z" fill="currentColor" stroke="none"/></svg><span>Pasos</span></button>
    <button class="tool" id="exitBtn" type="button" title="Salir de pantalla completa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg><span>Salir</span></button>
    <span class="sep" aria-hidden="true"></span>
@@ -817,8 +821,20 @@ button.kt:hover{border-color:var(--mute)}
 .p360 .sv{font-size:24px;overflow-wrap:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chipsel{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px;scrollbar-width:none}
 .chipsel .chip{flex:none}
+.twsep{flex:none;width:1px;background:var(--line);margin:4px 4px}
+.twc .c2h .pn{width:40px;height:40px;border-radius:10px;background:var(--org);color:#fff;display:flex;align-items:center;justify-content:center;font:700 20px "Barlow Condensed",sans-serif;flex:none}
+.twc .c2h h3{flex:1;min-width:0}
+.twr{border:1px solid var(--line);border-left:5px solid var(--org);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:7px;background:var(--soft)}
+.twr[data-state=curso]{border-left-color:var(--p2)}.twr[data-state=ok]{border-left-color:var(--good);opacity:.85}
+.twh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.twh b{font-size:17px}
+.twr small{color:var(--mute);font-size:13px}
+.twr p{margin:0;font-size:15px}
+.twl{font-size:13px;color:var(--mute)}.twl b{color:var(--ink)}
+.twr .wlnew{margin-top:0}.twr .wlnew input{flex:1 1 220px}
+.twr .segp button{min-height:38px;font-size:13px}
 </style>
 <section id="v-inicio" class="view dash" aria-label="Inicio" hidden><div id="home"></div></section>
+<section id="v-trabajo" class="view dash" aria-label="Trabajo individual" hidden><div id="twv"></div></section>
 <section id="v-asistencia" class="view dash" aria-label="Asistencia" hidden><div id="attv"></div></section>
 <section id="v-carga" class="view dash" aria-label="Carga y wellness" hidden><div id="cargav"></div></section>
 <section id="v-medico" class="view dash" aria-label="Médico" hidden><div id="medv"></div></section>
@@ -829,7 +845,7 @@ button.kt:hover{border-color:var(--mute)}
  <a href="#inicio" data-v="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-6h4v6"/></svg><span>Inicio</span></a>
  <a href="#calendario" data-v="calendario" data-g="clases"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Agenda</span></a>
  <a href="#pizarra" data-v="pizarra" data-g="jugadas ejercicios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M6.5 8.5l3 3M9.5 8.5l-3 3"/><circle cx="16.5" cy="15" r="2"/><path d="M10.5 15.5c2 0 3-1.2 4-3"/></svg><span>Pizarra</span></a>
- <a href="#plantel" data-v="plantel" data-g="asistencia carga medico tests partidos estadisticas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c.6-3.4 2.8-5.2 5.5-5.2s4.9 1.8 5.5 5.2"/><circle cx="17" cy="9.5" r="2.5"/><path d="M15.5 14.6c2.6-.4 4.4 1.2 5 4.4"/></svg><span>Plantel</span></a>
+ <a href="#plantel" data-v="plantel" data-g="trabajo asistencia carga medico tests partidos estadisticas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c.6-3.4 2.8-5.2 5.5-5.2s4.9 1.8 5.5 5.2"/><circle cx="17" cy="9.5" r="2.5"/><path d="M15.5 14.6c2.6-.4 4.4 1.2 5 4.4"/></svg><span>Plantel</span></a>
  <button type="button" id="moreBtn" data-g="entrena ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg><span>Más</span></button>
 </nav>
 
@@ -1753,7 +1769,9 @@ const fitObs = typeof ResizeObserver === 'function' ? new ResizeObserver(() => {
 }) : null;
 if (fitObs) ['#stage', '#rail', '#rcol', '#tl', '#bbar', '#detBtn', '#fsBar', '#panel'].forEach(q => fitObs.observe($(q)));
 else addEventListener('resize', fitCourt);
-if (LAND.addEventListener) LAND.addEventListener('change', fitCourt); else if (LAND.addListener) LAND.addListener(fitCourt);
+// al girar la tablet en pantalla completa, la cancha completa se acuesta o se para
+function onLand() { if (isPres()) { curCourt = null; renderBoard(); } else fitCourt(); }
+if (LAND.addEventListener) LAND.addEventListener('change', onLand); else if (LAND.addListener) LAND.addListener(onLand);
 /* cajón de detalles: cerrado deja la cancha más grande */
 function setDet(open) {
   $('#panel').classList.toggle('open', open);
@@ -1776,10 +1794,19 @@ let curCourt = null, drag = null;
 /* Pantalla completa con «Ambas»: se ve una cancha por vez (página «full» o «half»), a pantalla llena.
    La media cancha de «Ambas» está acostada a la derecha; en su página se muestra derecha, con el aro arriba. */
 const isPres = () => $('#v-pizarra').classList.contains('pres');
-const pageOf = () => isPres() && ed.dia && ed.dia.court === 'both' ? (ed.page || 'full') : null;
+// la cancha completa se acuesta (aros a los costados) cuando la pantalla está horizontal, así ocupa todo el ancho
+const ROTF = 'matrix(0 -1 1 0 0 15)', VBROT = [-1.2, -1.2, 30.4, 17.4];
+function presView() {
+  if (!isPres() || !ed || !ed.dia) return null;
+  const c = ed.dia.court, pg = c === 'both' ? (ed.page || 'full') : c;
+  if (pg === 'half') return c === 'both' ? { pg, tf: PAGEM.half, vb: VB.half, rot: 90 } : { pg, tf: null, vb: VB.half, rot: 0 };
+  return LAND.matches ? { pg, tf: ROTF, vb: VBROT, rot: 90 } : { pg, tf: null, vb: VB.full, rot: 0 };
+}
+const pageOf = () => { const v = presView(); return v ? v.pg : null; };
+const presRot = () => { const v = presView(); return v ? v.rot : 0; };
 const curPage = () => ed.dia.court === 'both' ? (ed.page || 'full') : ed.dia.court;
 const PAGEB = { full: VB.full, half: [16.1, 5.3, 16.4, 17.4] };                 // zona de cada página en coordenadas de «Ambas»
-const viewRect = () => { const pg = pageOf(); return pg ? VB[pg] : VB[ed.dia.court]; };
+const viewRect = () => { const v = presView(); return v ? v.vb : VB[ed.dia.court]; };
 const PAGEM = { half: 'matrix(0 -1 1 0 -6.5 31)' };                                  // «Ambas» → media cancha derecha (B2H)
 function saveScratch() { try { localStorage.setItem('pb.scratch.v1', JSON.stringify(scratch)); } catch (_) { /* opcional */ } }
 const curF = () => ed.dia.frames[ed.fi];
@@ -1795,12 +1822,12 @@ function renderBoard() {
   if (!ed.dia) return;
   ed.fi = clamp(ed.fi, 0, ed.dia.frames.length - 1);
   const dia = ed.dia, F = curF();
-  const pg = pageOf(), key = dia.court + '|' + (pg || '');
+  const pv = presView(), pg = pv ? pv.pg : null, key = dia.court + '|' + (pg || '') + '|' + ((pv && pv.tf) || '');
   if (curCourt !== key) {
     const was = curCourt ? curCourt.split('|')[0] : null; curCourt = key;
     const G = $('#G'), Gc = $('#Gc');
-    if (pg && PAGEM[pg]) G.setAttribute('transform', PAGEM[pg]); else G.removeAttribute('transform');
-    if (pg) { const r = VB[pg], R = $('#pgRect'); R.setAttribute('x', r[0]); R.setAttribute('y', r[1]); R.setAttribute('width', r[2]); R.setAttribute('height', r[3]); Gc.setAttribute('clip-path', 'url(#pgClip)'); }
+    if (pv && pv.tf) G.setAttribute('transform', pv.tf); else G.removeAttribute('transform');
+    if (pv) { const r = pv.vb, R = $('#pgRect'); R.setAttribute('x', r[0]); R.setAttribute('y', r[1]); R.setAttribute('width', r[2]); R.setAttribute('height', r[3]); Gc.setAttribute('clip-path', 'url(#pgClip)'); }
     else Gc.removeAttribute('clip-path');
     fitCourt();
     if (was !== dia.court) $('#Lc').innerHTML = courtSVG(dia.court, PAL.screen, true);
@@ -1810,13 +1837,13 @@ function renderBoard() {
   const pF = ed.fi > 0 ? dia.frames[ed.fi - 1] : null;
   $('#Lg').innerHTML = pF ? actsSVG(pF.acts, posMap(dia, pF), PAL.screen) : '';
   $('#La').innerHTML = actsSVG(F.acts, pos, PAL.screen);
-  $('#Lt').innerHTML = toksSVG(dia, pos, PAL.screen, ed.sel, pg === 'half' ? 90 : 0);
+  $('#Lt').innerHTML = toksSVG(dia, pos, PAL.screen, ed.sel, pv ? pv.rot : 0);
   $('#Ld').innerHTML = '';
   $('#frames').innerHTML = dia.frames.map((f, i) => `<button class="fr${i === ed.fi ? ' on' : ''}" type="button" data-fi="${i}" aria-label="Paso ${i + 1}"${i === ed.fi ? ' aria-current="step"' : ''}>${i + 1}</button>`).join('');
   $('#snote').textContent = F.note || '';
   syncTL();
 }
-function renderLive() { const F = curF(), pos = posMap(ed.dia, F); $('#La').innerHTML = actsSVG(F.acts, pos, PAL.screen); $('#Lt').innerHTML = toksSVG(ed.dia, pos, PAL.screen, ed.sel, pageOf() === 'half' ? 90 : 0); }
+function renderLive() { const F = curF(), pos = posMap(ed.dia, F); $('#La').innerHTML = actsSVG(F.acts, pos, PAL.screen); $('#Lt').innerHTML = toksSVG(ed.dia, pos, PAL.screen, ed.sel, presRot()); }
 function syncTL() {
   $('#undo').disabled = $('#fsUndo').disabled = !ed.undo.length; $('#redo').disabled = !ed.redo.length;
   $('#delStep').disabled = ed.dia.frames.length < 2;
@@ -1853,7 +1880,7 @@ function hitTok(p, pos, o) {
   }
   return best;
 }
-function clampPt(p) { const pg = pageOf(), vb = pg ? PAGEB[pg] : VB[ed.dia.court]; return [r2(clamp(p[0], vb[0] + .45, vb[0] + vb[2] - .45)), r2(clamp(p[1], vb[1] + .45, vb[1] + vb[3] - .45))]; }
+function clampPt(p) { const pg = pageOf(), vb = pg && ed.dia.court === 'both' ? PAGEB[pg] : VB[ed.dia.court]; return [r2(clamp(p[0], vb[0] + .45, vb[0] + vb[2] - .45)), r2(clamp(p[1], vb[1] + .45, vb[1] + vb[3] - .45))]; }
 function draftSVG() {
   const pts = drag.pts; if (pts.length < 2) return '';
   if (drag.tool === 'ink' || drag.tool === 'arrow') return inkSVG({ t: 'ink', c: ed.ink, ar: drag.tool === 'arrow' }, pts, PAL.screen);
@@ -1875,7 +1902,7 @@ addEventListener('pointerup', penUp, true);
 addEventListener('pointercancel', penUp, true);
 function cancelDrag() {
   if (!drag) return;
-  const d = drag; drag = null;
+  const d = drag; drag = null; svg.style.transform = '';
   try { svg.releasePointerCapture(d.pid); } catch (_) { /* */ }
   if (d.k === 'tok' && (d.moved || d.created)) restore(d.snap);
   else if (d.k === 'erase' && d.hit) restore(ed.undo.pop());
@@ -1912,7 +1939,8 @@ svg.addEventListener('pointerdown', e => {
   if (tool === 'move') {
     const id = hitTok(p, pos);
     ed.sel = id;
-    if (id) startTokDrag(id, p, pos, e); else renderLive();
+    if (id) startTokDrag(id, p, pos, e);
+    else { if (isPres()) { drag = { k: 'swipe', pid: e.pointerId, pt: e.pointerType, x0: e.clientX, y0: e.clientY }; cap(); } renderLive(); }
     return;
   }
   const free = tool === 'ink' || tool === 'arrow';
@@ -1947,6 +1975,7 @@ svg.addEventListener('pointermove', e => {
   if (e.pointerType === 'pen') pen.last = Date.now();
   if (gestMove(e) && gest) return;
   if (!drag || e.pointerId !== drag.pid) return;
+  if (drag.k === 'swipe') { const dx = e.clientX - drag.x0, dy = e.clientY - drag.y0; if (Math.abs(dx) > Math.abs(dy)) svg.style.transform = `translateX(${Math.round(dx * .4)}px)`; return; }
   if (drag.k === 'tok') {
     const p = svgPt(e), F = curF();
     if (kindOf(ed.dia, drag.id) === 'b' && F.hold) delete F.hold[drag.id];
@@ -1966,6 +1995,12 @@ svg.addEventListener('pointermove', e => {
 function endDrag(e) {
   if (!drag || e.pointerId !== drag.pid) return;
   const d = drag; drag = null;
+  if (d.k === 'swipe') {
+    const dx = e.clientX - d.x0, dy = e.clientY - d.y0;
+    if (e.type !== 'pointercancel' && Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.3) setPage(otherPage(), dx < 0 ? 1 : -1);
+    else if (svg.style.transform) { const tr = svg.style.transform; svg.style.transform = ''; if (svg.animate) svg.animate([{ transform: tr }, { transform: 'translateX(0)' }], { duration: 180, easing: 'ease-out' }); }
+    return;
+  }
   if (e.type === 'pointercancel') { if (d.k === 'tok' && (d.moved || d.created)) restore(d.snap); else if (d.k === 'erase' && d.hit) restore(ed.undo.pop()); renderBoard(); return; }
   if (d.k === 'tok') finishMove(d); else if (d.k === 'erase') finishErase(d); else finishDraw(d);
 }
@@ -2096,7 +2131,7 @@ function tick() {
     $$('#frames .fr').forEach((b, i) => b.classList.toggle('on', i === Pl.fi));
     $('#snote').textContent = F.note || '';
   }
-  $('#Lt').innerHTML = toksSVG(dia, animPos(dia, Pl.fi, t), PAL.screen, null);
+  $('#Lt').innerHTML = toksSVG(dia, animPos(dia, Pl.fi, t), PAL.screen, null, presRot());
   Pl.raf = requestAnimationFrame(tick);
 }
 function stopPlay() { if (!ed.play) return; cancelAnimationFrame(ed.play.raf); ed.play = null; playBtn(false); renderBoard(); }
@@ -2105,6 +2140,7 @@ function togglePres() {
   $('#v-pizarra').classList.toggle('pres', on); document.body.classList.toggle('pres', on); setSteps(false);
   if (on && ed.dia.court === 'both') ed.page = pickPage();
   ed.sel = null; renderBoard();
+  if (on) { let n = 0; try { n = +(localStorage.getItem('pb.tipSw') || 0); localStorage.setItem('pb.tipSw', n + 1); } catch (_) { /* */ } if (n < 3) toast('Deslizá al costado para pasar de cancha completa a media cancha (con dos dedos si estás dibujando)'); }
   const pb = $('#presBtn'); pb.innerHTML = PRES_ICON + (on ? '<span>Salir</span>' : ''); pb.setAttribute('aria-label', on ? 'Salir de la presentación' : 'Presentar a pantalla completa');
   try {
     if (on && document.documentElement.requestFullscreen) { const r = document.documentElement.requestFullscreen(); if (r && r.catch) r.catch(() => {}); }
@@ -2191,8 +2227,25 @@ function setSteps(on) {
 }
 $('#fsBar').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'fsClear') { if (clrHold.fired) { clrHold.fired = false; return; } presClear(false); return; }
   if (b.id === 'fsUndo') undo(); else if (b.id === 'stepsBtn') setSteps(!$('#v-pizarra').classList.contains('steps')); else if (b.id === 'exitBtn') togglePres(); else if (b.dataset.pg) setPage(b.dataset.pg);
 });
+/* borrar la cancha que se ve en pantalla completa, como una pizarra de tiempo muerto */
+function presClear(all) {
+  stopPlay();
+  const dia = ed.dia, F = curF(), pg = pageOf(), both = dia.court === 'both', pos = posMap(dia, F);
+  const inPage = q => !q || !both || !pg ? true : pg === 'half' ? q[0] >= 16 : q[0] < 16;
+  const acts = F.acts.filter(x => !inPage((x.p && x.p[0]) || (x.f && pos[x.f])));
+  const toks = all ? dia.toks.filter(t => pos[t.id] && inPage(pos[t.id])).map(t => t.id) : [];
+  if (acts.length === F.acts.length && !toks.length) { toast(all ? 'La cancha ya está vacía' : 'No hay dibujos para borrar'); return; }
+  pushUndo(); F.acts = acts; toks.forEach(removeTok); ed.sel = null; changed();
+  let tip = 0; try { tip = +(localStorage.getItem('pb.tipClr') || 0); localStorage.setItem('pb.tipClr', tip + 1); } catch (_) { /* */ }
+  toast(all ? 'Cancha borrada' : tip < 2 ? 'Dibujos borrados. Mantené apretado «Borrar» para sacar también las fichas' : 'Dibujos borrados', { label: 'Deshacer', fn: undo });
+}
+const clrHold = { t: 0, fired: false };
+$('#fsClear').addEventListener('pointerdown', () => { clearTimeout(clrHold.t); clrHold.fired = false; clrHold.t = setTimeout(() => { clrHold.fired = true; presClear(true); if (navigator.vibrate) try { navigator.vibrate(30); } catch (_) { /* */ } }, 650); });
+['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => $('#fsClear').addEventListener(ev, () => clearTimeout(clrHold.t)));
+$('#fsClear').addEventListener('contextmenu', e => e.preventDefault());
 const PRES_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
 // títulos que crecen en altura en vez de cortarse
 function grow(el) { if (!el.offsetParent) return; el.style.height = 'auto'; el.style.height = el.scrollHeight + 'px'; }
@@ -2767,7 +2820,7 @@ function playerHTML(p) {
 <div class="g4"><label class="f">Posición<select data-pf="pos"><option value="">Sin definir</option>${optList(POS, p.pos)}</select></label><label class="f pnotes">Notas<textarea data-pf="notes" rows="1" class="grow" placeholder="Fortalezas, aspectos a mejorar…">${esc(p.notes)}</textarea></label></div>
 ${p360HTML(p)}
 <h3 class="sh">Estadísticas</h3>${playerStatsHTML(s)}
-<h3 class="sh">Trabajo individual</h3><ol class="wks" id="pl-works">${worksHTML(p)}</ol>
+<h3 class="sh">Trabajo individual <a class="btn ghost" href="#trabajo" style="font-size:14px;min-height:32px">Ver todo el plantel</a></h3><ol class="wks" id="pl-works">${worksHTML(p)}</ol>
 <div class="row"><button class="btn pri" type="button" data-pa="wadd">+ Trabajo individual</button><button class="btn" type="button" data-pa="wideas">Ideas para empezar</button></div>`;
 }
 function playerStatsHTML(s) {
@@ -3149,7 +3202,7 @@ function plStoreChange() {
 }
 
 /* ---------- navegación ---------- */
-const VIEWS = ['inicio', 'calendario', 'clases', 'pizarra', 'jugadas', 'ejercicios', 'plantel', 'asistencia', 'carga', 'medico', 'tests', 'partidos', 'estadisticas', 'entrena', 'ajustes'];
+const VIEWS = ['inicio', 'calendario', 'clases', 'pizarra', 'jugadas', 'ejercicios', 'plantel', 'trabajo', 'asistencia', 'carga', 'medico', 'tests', 'partidos', 'estadisticas', 'entrena', 'ajustes'];
 let view = 'inicio', restoreCur = null;
 function show(v) {
   if (VIEWS.indexOf(v) < 0) v = 'inicio';
@@ -4346,7 +4399,7 @@ Store.on(() => {
 });
 
 /* ---------- barra lateral, equipo actual y perfil ---------- */
-const TITLES = { inicio: 'Inicio', calendario: 'Calendario', clases: 'Clases', pizarra: 'Pizarra', jugadas: 'Jugadas', ejercicios: 'Ejercicios', plantel: 'Jugadores', asistencia: 'Asistencia', carga: 'Carga y wellness', medico: 'Médico', tests: 'Tests físicos', partidos: 'Partidos', estadisticas: 'Estadísticas', entrena: 'Lectura de juego', ajustes: 'Ajustes' };
+const TITLES = { inicio: 'Inicio', calendario: 'Calendario', clases: 'Clases', pizarra: 'Pizarra', jugadas: 'Jugadas', ejercicios: 'Ejercicios', plantel: 'Jugadores', trabajo: 'Trabajo individual', asistencia: 'Asistencia', carga: 'Carga y wellness', medico: 'Médico', tests: 'Tests físicos', partidos: 'Partidos', estadisticas: 'Estadísticas', entrena: 'Lectura de juego', ajustes: 'Ajustes' };
 const ALIAS = { partidos: ['plantel', 'par'], estadisticas: ['plantel', 'est'] };
 const NAV = { v: 'inicio' };
 function syncShell() {
@@ -5079,10 +5132,97 @@ $('#portal').addEventListener('input', e => {
 $('#portal').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.dataset && e.target.dataset.pwi) { const b = e.target.parentElement.querySelector('[data-pwl]'); if (b) b.click(); } });
 
 /* vistas nuevas que se redibujan cuando cambian los datos (si no estás escribiendo en ellas) */
-const NEWV = { inicio: renderHome, asistencia: renderAtt, carga: renderCarga, medico: renderMed, tests: renderTests, ajustes: renderAjustes };
+const NEWV = { inicio: renderHome, trabajo: renderTrab, asistencia: renderAtt, carga: renderCarga, medico: renderMed, tests: renderTests, ajustes: renderAjustes };
 const busyIn = v => { const a = document.activeElement, s = $('#v-' + v); return !!(a && s && s.contains(a) && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)); };
 
-window.PB = { AUTH, LV, CG, NAV, CAL, PR, IQ, V3S, ed, Store, TPL, getAny, PL, parseSheet, statsOf }; // acceso desde la consola para depurar
+/* ============================================================
+   TRABAJO INDIVIDUAL: los planes de cada jugador del plantel,
+   para ver, asignar a varios a la vez y registrar avances.
+   ============================================================ */
+const TW = { st: 'act', area: '' };
+const TWST = { act: 'Activos', pend: 'Pendientes', curso: 'En curso', ok: 'Logrados', all: 'Todos' };
+const twDays = w => Array.isArray(w.days) && w.days.length ? w.days.slice().sort().map(i => WD[i]).join(' ') : '';
+function renderTrab() {
+  const box = $('#twv'); if (!box) return;
+  const ps = roster(), today = todayISO(), wk = dayAdd(today, -6);
+  const all = []; ps.forEach(p => (p.works || []).forEach(w => all.push({ p, w })));
+  const act = all.filter(x => x.w.st !== 'ok'), ok = all.filter(x => x.w.st === 'ok');
+  const logs7 = all.reduce((a, x) => a + (x.w.log || []).filter(l => l.d >= wk && l.d <= today).length, 0);
+  const sin = ps.filter(p => !(p.works || []).some(w => w.st !== 'ok'));
+  const areas = AREAS.filter(a => all.some(x => x.w.area === a));
+  if (TW.area && areas.indexOf(TW.area) < 0) TW.area = '';
+  const match = w => (TW.st === 'all' || (TW.st === 'act' ? w.st !== 'ok' : w.st === TW.st)) && (!TW.area || w.area === TW.area);
+  const row = (p, w) => {
+    const it = w.ref ? getAny(w.ref) : null, lg = (w.log || []).slice().sort((a, b) => (b.d || '').localeCompare(a.d || '')), l0 = lg[0], dd = twDays(w);
+    const meta = [w.goal ? 'Objetivo: ' + w.goal : '', w.freq, dd ? 'Días: ' + dd : ''].filter(Boolean).join(' · ');
+    return `<div class="twr" data-tp="${esc(p.id)}" data-tw="${esc(w.id)}" data-state="${esc(w.st)}"><div class="twh"><span class="tag">${esc(w.area)}</span><b>${esc(w.title || 'Trabajo sin título')}</b></div>${meta ? `<small>${esc(meta)}</small>` : ''}${w.desc ? `<p>${esc(w.desc)}</p>` : ''}${it ? `<div class="row"><button class="btn" type="button" data-twopen="${esc(it.id)}">Ver ejercicio: ${esc(it.name)}</button></div>` : ''}<div class="segp" role="group" aria-label="Estado">${Object.keys(WST).map(k => `<button type="button" data-twst="${k}" class="${w.st === k ? 'on' : ''}" aria-pressed="${w.st === k}">${WST[k]}</button>`).join('')}</div><span class="twl">${l0 ? `Último registro: <b>${esc(l0.d ? fmtDate(l0.d) : 'sin fecha')}</b> · ${esc(l0.t)} · ${lg.length} ${lg.length === 1 ? 'registro' : 'registros'}` : 'Todavía no hay registros'}</span><div class="wlnew"><input data-twi placeholder="Registrar hoy: qué hizo y cómo le fue (ej.: 32 de 50)" aria-label="Registro de ${esc(p.name)}"><button class="btn" type="button" data-twl="1">Registrar</button></div></div>`;
+  };
+  let h = `<div class="dh"><div><h2>Trabajo individual</h2><p>Lo que trabaja cada jugador por su cuenta · ${esc(curT() ? curT().name : '')}</p></div><div class="qa"><button class="btn pri" type="button" data-twx="new">${ICON2.plus}<span>Asignar trabajo</span></button></div></div>
+<div class="kp"><div class="kt"><small>Trabajos activos</small><b>${act.length}</b><span>${act.filter(x => x.w.st === 'curso').length} en curso · ${act.filter(x => x.w.st === 'pend').length} pendientes</span></div><div class="kt"><small>Logrados</small><b class="${ok.length ? 'up' : ''}">${ok.length}</b><span>objetivos cumplidos</span></div><div class="kt"><small>Registros (7 días)</small><b>${logs7}</b><span>avances anotados</span></div><div class="kt"><small>Sin trabajo activo</small><b class="${sin.length ? 'am' : ''}">${sin.length}<em> / ${ps.length}</em></b><span>${sin.length ? esc(sin.slice(0, 3).map(p => p.name.split(' ')[0]).join(', ')) + (sin.length > 3 ? '…' : '') : 'todos tienen plan'}</span></div></div>
+<div class="chipsel">${Object.keys(TWST).map(k => `<button class="chip${TW.st === k ? ' on' : ''}" type="button" data-twf="st:${k}">${TWST[k]}</button>`).join('')}${areas.length > 1 ? '<span class="twsep"></span>' + ['', ...areas].map(a => `<button class="chip${TW.area === a ? ' on' : ''}" type="button" data-twf="area:${esc(a)}">${a ? esc(a) : 'Todas las áreas'}</button>`).join('') : ''}</div>`;
+  if (!ps.length) h += '<div class="empty"><b>Sin jugadores</b><p>Cargá el plantel en Jugadores y después asignales trabajos.</p></div>';
+  else {
+    let cards = '';
+    for (const p of ps) {
+      const ws = (p.works || []).filter(match);
+      if (!ws.length && (TW.area || TW.st !== 'act')) continue;
+      cards += `<div class="c2 twc"><div class="c2h"><span class="pn">${esc(p.num || '–')}</span><h3>${esc(p.name)}</h3>${avBadge(p)}<button class="btn" type="button" data-twp="${esc(p.id)}">Ficha</button><button class="btn" type="button" data-twadd="${esc(p.id)}">+ Trabajo</button></div>${ws.length ? ws.map(w => row(p, w)).join('') : '<p class="mute">Sin trabajo activo. Asignale algo específico para trabajar por su cuenta.</p>'}</div>`;
+    }
+    h += cards || '<p class="mute">No hay trabajos con ese filtro.</p>';
+  }
+  box.innerHTML = h;
+}
+function twFind(el) { const r = el.closest('[data-tw]'); if (!r) return null; const p = Store.get(r.dataset.tp); const w = p && (p.works || []).find(x => x.id === r.dataset.tw); return w ? { p, w, r } : null; }
+$('#v-trabajo').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.twf) { const i = d.twf.indexOf(':'), k = d.twf.slice(0, i), v = d.twf.slice(i + 1); if (k === 'st') TW.st = v; else TW.area = v; renderTrab(); return; }
+  if (d.twx === 'new') { twDlg(); return; }
+  if (d.twadd) { twDlg(d.twadd); return; }
+  if (d.twp) { const p = Store.get(d.twp); if (p) { openPlDet(p); go('plantel'); setTimeout(() => { const s = $('#pl-works'); if (s) s.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 120); } return; }
+  if (d.twopen) { const it = getAny(d.twopen); if (it) { loadEditor(it); go('pizarra'); } return; }
+  const f = twFind(b); if (!f) return;
+  if (d.twst) { f.w.st = d.twst; f.p.u = Date.now(); Store.put(f.p); if (d.twst === 'ok') toast('¡Objetivo logrado por ' + f.p.name.split(' ')[0] + '!'); return; }
+  if (d.twl) {
+    const inp = f.r.querySelector('[data-twi]'), t = (inp && inp.value.trim()) || 'Hecho';
+    f.w.log = f.w.log || []; f.w.log.push({ id: uid('l'), d: todayISO(), t }); if (f.w.st === 'pend') f.w.st = 'curso';
+    f.p.u = Date.now(); if (inp) { inp.value = ''; inp.blur(); } Store.put(f.p); renderTrab(); toast('Registrado para ' + f.p.name.split(' ')[0]);
+  }
+});
+$('#v-trabajo').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.dataset && e.target.dataset.twi != null) { e.preventDefault(); const b = e.target.parentElement.querySelector('[data-twl]'); if (b) b.click(); } });
+function twDlg(pid) {
+  const ps = roster(); if (!ps.length) { toast('Primero cargá jugadores en Jugadores'); return; }
+  const drills = Store.list('drill').sort((a, b) => norm(a.name).localeCompare(norm(b.name)));
+  const o = { pids: new Set(pid ? [pid] : []), area: AREAS[0], title: '', desc: '', goal: '', freq: '', days: [], ref: '' };
+  dialog('Asignar trabajo individual', `<form id="twF" class="cyf" onsubmit="return false">
+<div class="f"><span>Jugadores</span><div class="segp" id="twPs">${ps.map(p => `<button type="button" data-twpk="${esc(p.id)}" class="${o.pids.has(p.id) ? 'on' : ''}">${esc((p.num ? p.num + ' ' : '') + p.name.split(' ')[0])}</button>`).join('')}<button type="button" data-twpk="*">Todos</button></div></div>
+<label class="f">Partir de una idea (opcional)<select name="idea"><option value="">Elegí una idea…</option>${IDEAS.map((x, i) => `<option value="${i}">${esc(x[0] + ' · ' + x[1])}</option>`).join('')}</select></label>
+<div class="g2"><label class="f">Área<select name="area">${optList(AREAS, o.area)}</select></label><label class="f">Qué tiene que trabajar<input name="title" placeholder="Ej.: Tiro tras un bote"></label></div>
+<label class="f">Consignas<textarea name="desc" rows="2" placeholder="Series, repeticiones, detalles técnicos"></textarea></label>
+<div class="g2"><label class="f">Objetivo<input name="goal" placeholder="Ej.: 7 de 10"></label><label class="f">Frecuencia<input name="freq" placeholder="Ej.: 3 veces por semana"></label></div>
+<div class="f"><span>Días en el calendario (opcional)</span><div class="wdays">${WD.map((x, i) => `<button type="button" data-twd="${i}" aria-pressed="false" aria-label="${DIASL[(i + 1) % 7]}">${x}</button>`).join('')}</div></div>
+${drills.length ? `<label class="f">Ejercicio de la libreta (opcional)<select name="ref"><option value="">Ninguno</option>${drills.map(x => `<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('')}</select></label>` : ''}
+</form>`, [{ label: 'Cancelar' }, { label: 'Asignar', cls: 'pri', fn: () => {
+    const n = o.pids.size, now = Date.now();
+    for (const id of o.pids) { const q = Store.get(id); if (!q) continue; q.works = Array.isArray(q.works) ? q.works : []; q.works.push({ id: uid('w'), area: o.area, title: o.title.trim(), ref: o.ref || null, desc: o.desc.trim(), goal: o.goal.trim(), freq: o.freq.trim(), st: 'pend', log: [], c: now, days: o.days.slice().sort() }); q.u = now; Store.put(q); }
+    toast(n === 1 ? 'Trabajo asignado' : 'Trabajo asignado a ' + n + ' jugadores');
+  } }]);
+  const f = $('#twF'), ok = $('#dlgA .btn.pri');
+  const sync = () => { ok.disabled = !o.pids.size || !o.title.trim(); $$('[data-twpk]', f).forEach(b => { const on = b.dataset.twpk === '*' ? o.pids.size === ps.length : o.pids.has(b.dataset.twpk); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); };
+  f.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.twpk) { const k = b.dataset.twpk; if (k === '*') { if (o.pids.size === ps.length) o.pids.clear(); else ps.forEach(p => o.pids.add(p.id)); } else if (o.pids.has(k)) o.pids.delete(k); else o.pids.add(k); sync(); }
+    else if (b.dataset.twd != null) { const i = +b.dataset.twd, k = o.days.indexOf(i); if (k >= 0) o.days.splice(k, 1); else o.days.push(i); const on = o.days.indexOf(i) >= 0; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }
+  });
+  f.addEventListener('input', e => { const n = e.target.name; if (n && n !== 'idea' && n in o) { o[n] = e.target.value; sync(); } });
+  f.addEventListener('change', e => {
+    const n = e.target.name; if (!n) return;
+    if (n === 'idea') { const x = IDEAS[+e.target.value]; if (!x || e.target.value === '') return; [o.area, o.title, o.desc, o.goal, o.freq] = x; f.elements.area.value = o.area; f.elements.title.value = o.title; f.elements.desc.value = o.desc; f.elements.goal.value = o.goal; f.elements.freq.value = o.freq; sync(); return; }
+    if (n in o) { o[n] = e.target.value; sync(); }
+  });
+  sync();
+}
+
+window.PB = { TW, AUTH, LV, CG, NAV, CAL, PR, IQ, V3S, ed, Store, TPL, getAny, PL, parseSheet, statsOf }; // acceso desde la consola para depurar
 try { const H0 = window.claude && window.claude.hot; if (H0 && H0.snapshot) H0.snapshot(() => ({ v: view, cur: ed.item && !ed.isNew ? ed.item.id : null, scratch })); } catch (_) { /* */ }
 const H = window.claude && window.claude.hot;
 if (H && H.ready) H.ready(start); else start((H && H.data) || {});
